@@ -638,6 +638,9 @@ dialog.wide { width: min(720px, calc(100vw - 16px)); max-height: calc(100dvh - 2
 .im-msgs.err li::marker { color: var(--rose); }
 .im-msgs .ln { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); margin-right: 4px; }
 .im-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.im-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.im-samples .btn { flex-direction: column; align-items: flex-start; text-align: left; height: auto; padding-top: 8px; padding-bottom: 8px; line-height: 1.3; }
+.im-sample-sub { display: block; font-size: 11.5px; font-weight: 400; opacity: .8; }
 .im-src { margin-top: 10px; }
 .im-src-name { font-weight: 600; font-size: .9rem; overflow-wrap: anywhere; }
 .im-units { list-style: none; margin: 6px 0 0; padding: 0; }
@@ -1754,7 +1757,7 @@ function renderToday() {
   if (!S.units.length) {
     box.innerHTML = !S.loadedUnits ? `<div class="notice">教材を読み込んでいます…</div>`
       : archivedIds().length ? `<div class="notice"><b>すべての資料をしまっています。</b><br>下の「しまった資料」から戻せます。新しいリーダーを作ると、ここに追加されます。</div>`
-      : IM.on ? `<div class="notice"><b>まだ教材が登録されていません。</b><br>自分の Claude で作った章のデータファイルを「教材」から取り込むと、ここに出ます。<div class="wr-acts" style="margin-top:10px"><button class="btn small primary" type="button" data-open-import>教材を追加</button></div></div>`
+      : IM.on ? `<div class="notice"><b>まだ教材が登録されていません。</b><br>まずは見本で試せます。分野を選ぶと、見本の章が入って読む画面に進みます（登録はいりません）。<div class="wr-acts im-samples" style="margin-top:10px">${imSampleBtns("primary")}</div><div style="margin-top:12px">自分の Claude で作った章のデータファイルは「教材」から取り込めます。</div><div class="wr-acts" style="margin-top:8px"><button class="btn small" type="button" data-open-import>教材を追加</button></div></div>`
       : `<div class="notice"><b>まだリーダーが登録されていません。</b><br>論文リーダーのプロジェクトでリーダーを作ると、ここに追加されます。</div>`;
     return;
   }
@@ -3519,7 +3522,7 @@ $("sSave").addEventListener("click", () => {
    誤りが無ければ units / texts / sources / overviews に書く。書いたあとは、いつもの購読
    （subscribeUnits・sources の onSnapshot）が新しい章を届けるので、読む・復習の画面はそのまま動く。
    ========================================================= */
-const IM = { on: false, pending: null, busy: false, delAsk: null, done: null };
+const IM = { on: false, pending: null, busy: false, delAsk: null, done: null, pick: false };
 function imOpen() {
   if (!IM.on) return;
   try { $("importDlg").showModal(); } catch (e) { $("importDlg").setAttribute("open", ""); }
@@ -3544,7 +3547,7 @@ function readFileText(f) {
 }
 async function imCheck(inputs) {
   if (!S.db || !window.HubImport) return;
-  IM.done = null; IM.delAsk = null;
+  IM.done = null; IM.delAsk = null; IM.pick = false;
   try {
     const ctx = await imContext();
     IM.pending = { inputs, ctx, res: HubImport.analyze(inputs, ctx) };
@@ -3563,11 +3566,48 @@ $("imPasteGo").addEventListener("click", () => {
   if (!t.trim()) { toast("貼り付ける欄が空です。"); return; }
   imCheck([{ name: "貼り付けた文字", text: t }]);
 });
-$("imSample").addEventListener("click", async () => {
-  const [u, o] = await Promise.all(["samples/demo-unit.txt", "samples/demo-overview.json"].map(p =>
-    Promise.resolve().then(() => fetch(p, { cache: "no-cache" })).then(r => (r && r.ok ? r.text() : null)).catch(() => null)));
-  if (!u || !o) { toast("見本を読み込めませんでした。通信状態を確かめてください。"); return; }
-  imCheck([{ name: "demo-unit.txt（見本）", text: u }, { name: "demo-overview.json（見本）", text: o }]);
+/* 見本の教材（自作の英文）。分野を選んで試せる。ファイルを足したら sw.js の CORE にも足す */
+const SAMPLES = [
+  { key: "demo", label: "論文の読み方", sub: "使い方の見本", unit: "demo-unit.txt", ov: "demo-overview.json" },
+  { key: "ml", label: "情報", sub: "機械学習", unit: "ml-unit.txt", ov: "ml-overview.json" },
+  { key: "bio", label: "生物", sub: "細胞とタンパク質", unit: "bio-unit.txt", ov: "bio-overview.json" },
+  { key: "econ", label: "経済", sub: "市場と価格", unit: "econ-unit.txt", ov: "econ-overview.json" },
+];
+function imSampleBtns(cls) {
+  return SAMPLES.map(x => `<button class="btn small${cls ? " " + cls : ""}" type="button" data-im-sample="${x.key}">${esc(x.label)}<span class="im-sample-sub">${esc(x.sub)}</span></button>`).join("");
+}
+async function imSampleInputs(key) {
+  const x = SAMPLES.find(y => y.key === key);
+  if (!x) return null;
+  const [u, o] = await Promise.all([x.unit, x.ov].map(f =>
+    Promise.resolve().then(() => fetch("samples/" + f, { cache: "no-cache" })).then(r => (r && r.ok ? r.text() : null)).catch(() => null)));
+  if (!u || !o) { toast("見本を読み込めませんでした。通信状態を確かめてください。"); return null; }
+  return [{ name: x.unit + "（見本）", text: u }, { name: x.ov + "（見本）", text: o }];
+}
+$("imSample").addEventListener("click", () => { IM.pending = null; IM.done = null; IM.pick = !IM.pick; renderImResult(); });
+/* 今日の画面（教材が空のとき）から: 1回押すだけで見本を取り込み、読む画面に進む */
+async function imSampleQuick(key) {
+  if (IM.busy || !S.db || !window.HubImport) return;
+  const inputs = await imSampleInputs(key);
+  if (!inputs) return;
+  await imCheck(inputs);
+  const P0 = IM.pending;
+  if (!P0 || !P0.res.ok) { imOpen(); return; } // 点検で止まったら、ふだんの画面で見せる
+  const uid = (P0.res.items.find(r => r.kind === "unit") || {}).id;
+  await imApply();
+  if (!IM.done || !uid) return;
+  IM.done = null; renderImResult();
+  for (let i = 0; i < 40 && !S.units.some(u => u.id === uid); i++) await new Promise(r => setTimeout(r, 50));
+  shUnitId = uid; lsSet("hub-sh-unit", shUnitId); setRdMode("read"); showTab("read");
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-im-sample]");
+  if (!b) return;
+  if (b.closest("#importDlg")) {
+    IM.pick = false;
+    const inputs = await imSampleInputs(b.dataset.imSample);
+    if (inputs) imCheck(inputs);
+  } else imSampleQuick(b.dataset.imSample);
 });
 function imMsgs(list, cls) {
   if (!list.length) return "";
@@ -3591,7 +3631,10 @@ function renderImResult() {
     return;
   }
   const P0 = IM.pending;
-  if (!P0) { box.innerHTML = ""; return; }
+  if (!P0) {
+    box.innerHTML = IM.pick ? `<div class="notice" style="margin-top:12px"><b>どの分野の見本を試しますか？</b><br>どれも、このアプリのために書いた短い英文（1章・3段落）です。<div class="im-acts im-samples">${imSampleBtns("")}</div></div>` : "";
+    return;
+  }
   const res = P0.res, nRep = res.items.filter(r => r.replace).length;
   box.innerHTML = res.items.map(r => {
     const chip = r.errors.length ? `<span class="chip rose">直す所 ${r.errors.length}</span>`

@@ -33,6 +33,12 @@ const CORE = [
   "icons/favicon-32.png",
   "samples/demo-unit.txt",
   "samples/demo-overview.json",
+  "samples/ml-unit.txt",
+  "samples/ml-overview.json",
+  "samples/bio-unit.txt",
+  "samples/bio-overview.json",
+  "samples/econ-unit.txt",
+  "samples/econ-overview.json",
 ];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 

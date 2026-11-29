@@ -1,0 +1,39 @@
+{
+ "source": "sample-econ",
+ "header": {
+  "title": "How a Market Sets Prices（見本・経済）",
+  "sub": "専門外の人にも読めるように書いた自作の文章",
+  "authors": "Paper Reader Hub",
+  "venue": "見本",
+  "doi": "",
+  "specs": []
+ },
+ "figure": {
+  "title": "価格が決まるしくみ",
+  "desc": "ブロックを押すと、下の章構成のその節に移ります。",
+  "svg": "<svg viewBox=\"0 0 720 120\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"市場で価格が決まる3つの話題\"><defs><marker id=\"ovah\" markerWidth=\"7\" markerHeight=\"5\" refX=\"7\" refY=\"2.5\" orient=\"auto\"><polygon points=\"0 0, 7 2.5, 0 5\" class=\"ov-head\" fill=\"var(--ink-3)\"/></marker></defs><text x=\"360\" y=\"20\" text-anchor=\"middle\" class=\"ov-note\">two curves, one price</text><g class=\"ov-node\" data-sec=\"1\"><rect x=\"20\" y=\"34\" width=\"180\" height=\"62\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--rule)\" stroke-width=\"1.2\"/><text x=\"110\" y=\"58\" text-anchor=\"middle\" class=\"ov-t1\">Supply, Demand</text><text x=\"110\" y=\"74\" text-anchor=\"middle\" class=\"ov-t2\">Two curves</text><text x=\"110\" y=\"88\" text-anchor=\"middle\" class=\"ov-t3\">1</text></g><line x1=\"202\" y1=\"65\" x2=\"266\" y2=\"65\" class=\"ov-line\" stroke=\"var(--ink-3)\" stroke-width=\"1.2\" marker-end=\"url(#ovah)\"/><g class=\"ov-node\" data-sec=\"2\"><rect x=\"270\" y=\"34\" width=\"180\" height=\"62\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--rule)\" stroke-width=\"1.2\"/><text x=\"360\" y=\"58\" text-anchor=\"middle\" class=\"ov-t1\">Equilibrium</text><text x=\"360\" y=\"74\" text-anchor=\"middle\" class=\"ov-t2\">Where they meet</text><text x=\"360\" y=\"88\" text-anchor=\"middle\" class=\"ov-t3\">2</text></g><line x1=\"452\" y1=\"65\" x2=\"516\" y2=\"65\" class=\"ov-line\" stroke=\"var(--ink-3)\" stroke-width=\"1.2\" marker-end=\"url(#ovah)\"/><g class=\"ov-node\" data-sec=\"3\"><rect x=\"520\" y=\"34\" width=\"180\" height=\"62\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--rule)\" stroke-width=\"1.2\"/><text x=\"610\" y=\"58\" text-anchor=\"middle\" class=\"ov-t1\">Price ceiling</text><text x=\"610\" y=\"74\" text-anchor=\"middle\" class=\"ov-t2\">Policy and shortage</text><text x=\"610\" y=\"88\" text-anchor=\"middle\" class=\"ov-t3\">3</text></g></svg>"
+ },
+ "toc": {
+  "title": "章構成",
+  "items": [
+   {
+    "id": "1",
+    "num": "1",
+    "en": "Supply and Demand",
+    "ja": "需要曲線は右下がり、供給曲線は右上がり。"
+   },
+   {
+    "id": "2",
+    "num": "2",
+    "en": "Finding the Equilibrium",
+    "ja": "2つの曲線が交わる点が均衡。外れると売れ残りや品不足。"
+   },
+   {
+    "id": "3",
+    "num": "3",
+    "en": "When the Government Steps In",
+    "ja": "上限価格を決めると、品不足が生じうる。"
+   }
+  ]
+ }
+}

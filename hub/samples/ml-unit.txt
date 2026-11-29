@@ -1,0 +1,86 @@
+# 見本の章のデータファイル（情報・機械学習）。
+# 英文はこのアプリのために書いた自作の文章です（論文や教科書の引用ではありません）。
+id: sample-ml-1
+source: sample-ml
+label: 見本② 情報 How a Neural Network Learns
+toc: 1, 2, 3
+source-title: How a Neural Network Learns（見本・情報）
+source-short: 見本・情報
+source-authors: Paper Reader Hub
+source-venue: 専門外の人にも読めるように書いた自作の文章
+source-kind: paper
+
+---
+sec: 1 Learning from Examples
+en: A neural network is not given rules in advance. Instead, it learns from a large number of examples.
+  Suppose we want a program that <t data-k='recognize'>recognizes</t> handwritten digits.
+  We show the network thousands of images, each <t data-k='label'>labeled</t> with the correct digit,
+  and let it <t data-k='adjust'>adjust</t> its internal <t data-k='parameter'>parameters</t> little by little.
+  After enough training, it can <t data-k='classify'>classify</t> images that it has never seen before.
+ja: ニューラルネットワークには、前もって規則が与えられるわけではない。そうではなく、たくさんの例から学ぶ。
+  手書きの数字を<strong>認識する</strong>プログラムが欲しいとしよう。
+  私たちはネットワークに何千枚もの画像を見せる。それぞれの画像には正しい数字が<strong>ラベルとして付けられて</strong>いる。
+  そして、ネットワークに内部の<strong>パラメータ</strong>を少しずつ<strong>調整させる</strong>。
+  十分に学習した後、それは一度も見たことのない画像を<strong>分類する</strong>ことができる。
+note: <code>is not given rules</code> は <code>give A B</code>（AにBを与える）の<strong>受け身</strong>。A（a neural network）が主語になり、B（rules）は動詞の後ろに残る。
+note: <code>Suppose we want ...</code> の <strong>Suppose</strong> は「〜と仮定しよう」。説明のための例を出すときの決まった始め方。
+note: <code>each labeled with the correct digit</code> は <code>each (image being) labeled ...</code> の省略で、前の <code>images</code> に説明を足している（<strong>独立分詞構文</strong>）。
+note: <code>let it adjust</code> は <strong>let ＋ 人・もの ＋ 動詞の原形</strong>で「〜に…させる（させておく）」。
+voc: recognize | 動 | 認識する、見分ける
+voc: label | 動 | ラベルを付ける
+voc: adjust | 動 | 調整する
+voc: parameter | 名 | パラメータ、変数の値
+voc: classify | 動 | 分類する
+phr: Instead, | そうではなく、その代わりに | Instead, it learns | 前の文の否定を受けて、本当のことを言うときに文頭で使う
+phr: Suppose (that) ~ | 〜と仮定しよう | Suppose we want | 例や前提を置くときに使う
+phr: little by little | 少しずつ | adjust its internal parameters little by little
+
+---
+sec: 2 Measuring the Error
+en: How does the network know which way to adjust its parameters? The answer is a <t data-k='loss function'>loss function</t>.
+  The loss function <t data-k='measure'>measures</t> how far the network's <t data-k='prediction'>predictions</t> are from the correct answers.
+  A large loss means that the network is often wrong, while a small loss means that it is mostly right.
+  During training, the parameters are changed in the direction that <t data-k='reduce'>reduces</t> the loss,
+  a method known as <t data-k='gradient descent'>gradient descent</t>.
+ja: ネットワークは、パラメータをどちらの向きに調整すればよいかを、どうやって知るのだろうか。その答えは<strong>損失関数</strong>である。
+  損失関数は、ネットワークの<strong>予測</strong>が正しい答えからどれだけ離れているかを<strong>測る</strong>。
+  損失が大きいことはネットワークがしばしば間違えていることを意味し、一方で損失が小さいことはおおむね正しいことを意味する。
+  学習の間、パラメータは損失を<strong>減らす</strong>向きに変えられる。これは<strong>勾配降下法</strong>として知られる方法である。
+note: <code>which way to adjust its parameters</code> は <strong>疑問詞 ＋ to 不定詞</strong>で「どちらの向きに調整すべきか」。<code>know</code> の目的語。
+note: <code>how far ... are from the correct answers</code> は<strong>間接疑問</strong>。how の後ろはふつうの文の語順（are が最後）。
+note: 最後の <code>a method known as gradient descent</code> は、前の文全体の内容を言い換えて名前を付けている（<strong>同格</strong>）。
+voc: loss function | 名 | 損失関数（予測の誤りの大きさを表す関数）
+voc: measure | 動 | 測る
+voc: prediction | 名 | 予測
+voc: reduce | 動 | 減らす
+voc: gradient descent | 名 | 勾配降下法
+phr: how far A is from B | AがBからどれだけ離れているか | how far the network's predictions are from the correct answers | 差やずれの大きさを言うときに使う
+phr: in the direction that ~ | 〜する向きに | in the direction that reduces the loss
+phr: a method known as ~ | 〜として知られる方法 | a method known as gradient descent | 手法の名前を紹介するときに使う
+
+---
+sec: 3 Avoiding Overfitting
+en: A network that performs well on its training data does not always perform well on new data.
+  If it simply <t data-k='memorize'>memorizes</t> the training examples, it fails to <t>generalize</t>.
+  This problem is called <t>overfitting</t>.
+  To <t data-k='detect'>detect</t> it, researchers keep part of the data aside as a <t data-k='test set'>test set</t>
+  and use it only for <t data-k='evaluation'>evaluation</t>.
+  A model is considered good only when its accuracy on the test set is also high.
+ja: 学習用のデータでうまく働くネットワークが、新しいデータでもいつもうまく働くとは限らない。
+  もし学習用の例をただ<strong>丸暗記する</strong>だけなら、それは<strong>汎化</strong>できない。
+  この問題は<strong>過学習</strong>と呼ばれる。
+  それを<strong>見つける</strong>ために、研究者はデータの一部を<strong>テスト用データ</strong>として取っておき、<strong>評価</strong>のためだけに使う。
+  モデルは、テスト用データでの正解率も高いときにだけ、よいと見なされる。
+note: <code>does not always perform well</code> の <strong>not always</strong> は「いつも〜とは限らない」（<strong>部分否定</strong>）。「いつも〜しない」ではない。
+note: <code>fails to generalize</code> の <strong>fail to V</strong> は「Vできない、Vしそこなう」。否定語を使わずに否定を表す。
+note: <code>is considered good</code> は <code>consider A B</code>（AをBと見なす）の受け身。
+voc: memorize | 動 | 丸暗記する
+voc: generalize | 動 | 汎化する（学んだことを新しい場合にも当てはめる）
+voc: overfitting | 名 | 過学習
+voc: detect | 動 | 見つける、検出する
+voc: test set | 名 | テスト用データ
+voc: evaluation | 名 | 評価
+phr: not always ~ | いつも〜とは限らない | does not always perform well | 部分否定
+phr: fail to V | Vできない、Vしそこなう | fails to generalize
+phr: keep A aside | Aを取っておく | keep part of the data aside
+phr: only when ~ | 〜のときにだけ | only when its accuracy on the test set is also high | 条件を強く限るときに使う

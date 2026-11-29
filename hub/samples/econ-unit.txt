@@ -1,0 +1,81 @@
+# 見本の章のデータファイル（経済・市場）。
+# 英文はこのアプリのために書いた自作の文章です（論文や教科書の引用ではありません）。
+id: sample-econ-1
+source: sample-econ
+label: 見本④ 経済 How a Market Sets Prices
+toc: 1, 2, 3
+source-title: How a Market Sets Prices（見本・経済）
+source-short: 見本・経済
+source-authors: Paper Reader Hub
+source-venue: 専門外の人にも読めるように書いた自作の文章
+source-kind: paper
+
+---
+sec: 1 Supply and Demand
+en: The price of a good in a market is <t data-k='determine'>determined</t> by two forces: <t>supply</t> and <t>demand</t>.
+  Demand is the amount of the good that buyers are willing to purchase at each price.
+  When the price rises, people usually buy less, so the demand <t>curve</t> slopes downward.
+  Supply is the amount that sellers are willing to offer. A higher price makes selling more <t>profitable</t>,
+  so the supply curve slopes upward.
+ja: 市場における財の価格は、2つの力、つまり<strong>供給</strong>と<strong>需要</strong>によって<strong>決まる</strong>。
+  需要とは、それぞれの価格で買い手が買ってもよいと思う財の量である。
+  価格が上がると人々はふつう買う量を減らすので、需要<strong>曲線</strong>は右下がりになる。
+  供給とは、売り手が売りに出してもよいと思う量である。価格が高いほど売ることがより<strong>もうかる</strong>ので、供給曲線は右上がりになる。
+note: <code>two forces: supply and demand</code> のコロン <code>:</code> は「つまり」。前の語を具体的に言い換える。
+note: <code>the amount of the good that buyers are willing to purchase</code> の <code>that</code> は<strong>関係代名詞</strong>（目的格）。<code>purchase</code> の目的語が前の <code>the amount of the good</code>。
+note: <code>A higher price makes selling more profitable</code> は <strong>make ＋ A ＋ 形容詞</strong>で「AをBにする」。A は動名詞 <code>selling</code>。
+voc: determine | 動 | 決める、決定する
+voc: supply | 名 | 供給
+voc: demand | 名 | 需要
+voc: curve | 名 | 曲線
+voc: profitable | 形 | もうかる、利益になる
+phr: be willing to V | Vしてもよいと思う | are willing to purchase | 進んでする気持ちを表す
+phr: slope downward / upward | 右下がり／右上がりになる | slopes downward | グラフの傾きを言うときに使う
+phr: A makes B 形容詞 | AはBを〜にする | makes selling more profitable
+
+---
+sec: 2 Finding the Equilibrium
+en: The point where the two curves <t>intersect</t> is called the <t>equilibrium</t>.
+  At this price, the amount buyers want is exactly equal to the amount sellers offer.
+  If the price is set above the equilibrium, there is a <t>surplus</t>: sellers cannot sell everything they have.
+  If it is set below, there is a <t>shortage</t> instead.
+  In both cases, competition pushes the price back toward the equilibrium <t>over time</t>.
+ja: 2つの曲線が<strong>交わる</strong>点は、<strong>均衡</strong>と呼ばれる。
+  この価格では、買い手が欲しい量は、売り手が売りに出す量とちょうど等しい。
+  価格が均衡より上に決められると、<strong>超過供給（売れ残り）</strong>が生じる。売り手は持っているものをすべては売れない。
+  価格が下に決められると、逆に<strong>品不足</strong>が生じる。
+  どちらの場合も、競争によって価格は<strong>時間とともに</strong>均衡の方へ押し戻される。
+note: <code>The point where the two curves intersect</code> の <strong>where</strong> は <code>point</code> を説明する<strong>関係副詞</strong>。ここまでが主語。
+note: <code>the amount buyers want</code> は <code>the amount (that) buyers want</code> で、関係代名詞が省略されている。
+note: <code>If it is set below, ...</code> は <code>below (the equilibrium)</code> の省略。前の文と同じ形をくり返して対比している。
+voc: intersect | 動 | 交わる
+voc: equilibrium | 名 | 均衡
+voc: surplus | 名 | 超過供給、余り
+voc: shortage | 名 | 不足
+voc: over time | 熟 | 時間とともに、だんだんと
+phr: A is equal to B | AはBと等しい | is exactly equal to | 前置詞は to
+phr: push A back toward B | AをBの方へ押し戻す | pushes the price back toward the equilibrium
+phr: In both cases, | どちらの場合も、 | In both cases, | 2つの場合を述べた後にまとめるときに使う
+
+---
+sec: 3 When the Government Steps In
+en: Sometimes the government sets a <t data-k='price ceiling'>price ceiling</t>, a maximum price that sellers may <t data-k='charge'>charge</t>.
+  The goal is usually to make an important good, such as housing, more <t>affordable</t>.
+  If the ceiling is below the equilibrium price, however, the model predicts a shortage.
+  More people want to buy at the lower price, but fewer sellers are willing to supply.
+  Whether such a policy helps or hurts in practice is a question that economists still <t>debate</t>.
+ja: ときどき政府は<strong>上限価格</strong>、つまり売り手が<strong>請求して</strong>よい最高の価格を決める。
+  その目的はふつう、住宅のような大切な財を、より<strong>手の届きやすい</strong>ものにすることである。
+  しかし、上限が均衡価格より低いと、このモデルは品不足を予測する。
+  安い価格ならもっと多くの人が買いたいが、供給してもよいと思う売り手は少なくなる。
+  そのような政策が実際に役立つのか害になるのかは、経済学者がいまも<strong>議論している</strong>問題である。
+note: <code>a price ceiling, a maximum price that ...</code> のコンマの後ろは<strong>同格</strong>で、用語の意味を説明している。
+note: <code>The goal is ... to make</code> の <strong>to 不定詞</strong>は「〜すること」（名詞的用法）で、<code>is</code> の後ろの補語。
+note: <code>Whether such a policy helps or hurts in practice</code> までが長い主語（<strong>whether 節</strong>「〜かどうか」）。動詞は <code>is</code>。
+voc: price ceiling | 名 | 上限価格
+voc: charge | 動 | （代金を）請求する
+voc: affordable | 形 | 手の届く値段の
+voc: debate | 動 | 議論する
+phr: such as ~ | 〜のような | such as housing | 例を挙げるときに使う
+phr: Whether A or B is ~ | AかBかは〜だ | Whether such a policy helps or hurts | 長い主語になる
+phr: in practice | 実際には | helps or hurts in practice | 理論（the model）と対比するときに使う
