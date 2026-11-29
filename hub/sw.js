@@ -27,6 +27,7 @@ const CORE = [
   "pwa.js",
   "merge.js",
   "manifest.webmanifest",
+  "paper-reader-prompt.md",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png",

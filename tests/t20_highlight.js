@@ -1,7 +1,7 @@
 // 用語ハイライトの選び方（1.2.0）
 // 読む画面の「用語」ボタンで すべて → 覚えた語を除く → なし を切り替える（この端末の localStorage hub-rd-terms）。
 // 覚えた語 = 「知っている」にした語と、定着（間隔3週以上）した語。
-// 意味の枠の「この語は光らせない」で1語ずつ外せて（meta.hlHide に保存）、単語帳から戻せる。
+// 1.2.0 にあった「この語は光らせない」は 1.3.0 で外した（そのとき外した語も光る。meta.hlHide は消さずに残す）。
 const H = require("./harness");
 const fix = H.loadFixtures();
 const DAY = 86400000;
@@ -17,7 +17,7 @@ const cards = {
   [H.encKey(MATURE)]: { s: 2, ivl: 30, ease: 2.5, reps: 5, lapses: 0, due: now + 20 * DAY, last: now - 10 * DAY },
   [H.encKey(YOUNG)]: { s: 2, ivl: 3, ease: 2.5, reps: 2, lapses: 0, due: now + 2 * DAY, last: now - DAY },
 };
-const user = new Map([["srs-0", { cards }]]);
+const user = new Map([["srs-0", { cards }], ["meta", { newPerDay: 20, hlHide: [HIDE] }]]);
 const t = H.startHub({ fix, user });
 const { $, w, ok, click, delay } = t;
 const termBtn = () => $("rdBar").querySelector('[data-target="term"]');
@@ -53,34 +53,17 @@ const savedMeta = () => t.userStore.get("meta") || {};
   click(termBtn());
   ok(termBtn().textContent === "用語: すべて" && !$("rdBody").classList.contains("terms-off") && !off(KNOWN), "4回目で すべて に戻らない");
 
-  // --- なぞっただけでは「光らせない」を出さない ---
-  tOf(HIDE).dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true }));
-  ok($("rdTip").classList.contains("show") && !$("rdTipHide"), "なぞっただけで「光らせない」が出る");
-  click($("rdHead"));
-
-  // --- 1語ずつ外す ---
+  // --- 1.2.0 の「この語は光らせない」は 1.3.0 で外した。そのとき外した語（meta.hlHide）も光る・記録は消さない ---
   click(tOf(HIDE));
-  ok($("rdTip").classList.contains("show") && $("rdTipHide") && $("rdTip").classList.contains("act"), "押したときに「この語は光らせない」が無い");
-  click($("rdTipHide"));
-  ok(off(HIDE) && !$("rdTip").classList.contains("show"), "「この語は光らせない」が効かない");
-  ok(!off(YOUNG), "ほかの語まで消えた");
-  await delay(900);
-  ok(JSON.stringify(savedMeta().hlHide) === JSON.stringify([HIDE]), "保存されていない: " + JSON.stringify(savedMeta().hlHide));
-  ok(t.userStore.get("srs-0").cards[H.encKey(YOUNG)].s === 2, "復習の記録が変わった");
-
-  // --- 単語帳から戻す ---
+  ok($("rdTip").classList.contains("show") && !$("rdTip").querySelector("button"), "意味の枠にボタンが残っている");
+  ok(!off(HIDE), "1.2.0 で外した語が光らない");
+  click($("rdHead"));
   $("tab-words").click(); await delay(150);
   $("wSearch").value = HIDE; $("wSearch").dispatchEvent(new w.Event("input")); await delay(300);
-  const row = () => [...$("wList").querySelectorAll(".wrow")].find((r) => r.dataset.k === HIDE);
-  click(row().querySelector(".wrow-main"));
-  const back = row().querySelector('[data-wact="hlshow"]');
-  ok(back && back.textContent === "読む画面でまた光らせる", "単語帳に戻すボタンが無い");
-  click(back);
-  ok(row().querySelector('[data-wact="hlhide"]'), "戻した後のボタン");
-  await delay(900);
-  ok(JSON.stringify(savedMeta().hlHide) === "[]", "戻したのが保存されない: " + JSON.stringify(savedMeta().hlHide));
-  $("tab-read").click(); await delay(200);
-  ok(!off(HIDE), "単語帳で戻したのに光らない");
+  click($("wList").querySelector(".wrow-main"));
+  ok($("wList").querySelector(".w-actions") && !$("wList").querySelector('[data-wact^="hl"]'), "単語帳に光らせる／光らせないのボタンが残っている");
+  $("tab-read").click(); await delay(900);
+  ok(JSON.stringify(savedMeta().hlHide) === JSON.stringify([HIDE]), "以前の hlHide が消えた: " + JSON.stringify(savedMeta().hlHide));
 
-  t.finish({ unit: UID, known: KNOWN, mature: MATURE, hidden: HIDE });
+  t.finish({ unit: UID, known: KNOWN, mature: MATURE, oldHidden: HIDE });
 })();

@@ -137,7 +137,7 @@
 
 | ID | 形 | 書き方 |
 |---|---|---|
-| `meta` | `{newPerDay:20, phrPerDay:5, order:"read", rate:1, day, newDone, reviewsDone, phrDone, dailyMin:60, fixPerDay:3, fixAdded, capDay, pauseDay}`（`pauseDay` = 新出を休む日の dayKey。今日と同じときだけ効く。Version 13 で `revPerDay`（既定40、0=上限なし）, `revDone`（今日やった復習 s=2 の数）, `lastReview`（最後に評価した日）, `skipThrough`（ずらし済みの最後の日）, `shiftNote: {from, to, n, day, moved, seen}`（知らせ）を追加。PWA 版 1.2.0 で `hlHide`（読む画面で光らせない語のキーの配列）を追加） | `flush()` が set |
+| `meta` | `{newPerDay:20, phrPerDay:5, order:"read", rate:1, day, newDone, reviewsDone, phrDone, dailyMin:60, fixPerDay:3, fixAdded, capDay, pauseDay}`（`pauseDay` = 新出を休む日の dayKey。今日と同じときだけ効く。Version 13 で `revPerDay`（既定40、0=上限なし）, `revDone`（今日やった復習 s=2 の数）, `lastReview`（最後に評価した日）, `skipThrough`（ずらし済みの最後の日）, `shiftNote: {from, to, n, day, moved, seen}`（知らせ）を追加。PWA 版 1.2.0 で `hlHide`（読む画面で光らせない語のキーの配列）を追加。1.3.0 でその機能を外し、今は使わない（消さずに残す）。1.3.0 で `genToeic` `genMin` `genMax`（教材づくりの設定。既定 700・5・12）を追加） | `flush()` が set |
 | `srs-0`〜`srs-7` | `{cards: {encKey(キー): {s, ivl, ease, reps, lapses, due, last, again}}}` | `flush()` が変わったシャードだけ set。シャードは `shardOf(キー)` |
 | `time-YYYY-MM` | `{days: {日: {端末ID: {read, review, shadow, write, other}}}}`（秒） | `mergeDoc` |
 | `log-YYYY-MM` | `{entries: {id: {day, cat, min, memo, at}}}`（削除は `{del:true}`） | `mergeDoc` |
@@ -232,7 +232,8 @@ jsdom でハブを動かし、`window.claude.use` を偽のデータベースに
 | `t6_para_loop.js` | 音読の段落くり返し: 範囲の記憶と強調、途中の文から始めて段落の最後→約2秒→段落の頭へ、次の段落に進まない、周回の表示、くり返し中の段落の印、別の段落をタップで切り替え、各文2回との組み合わせ、章全体に戻すと次の段落へ（読み上げは 10ms で終わる偽物。約15秒） |
 | `t7_history.js` | 学習の記録（今日から相対の日付で記録を作る）: 既定は週、月曜始まりの7日、‹ › と「今週に戻る」、いちばん古い記録の週まで（それより前は押せない）、棒の値とカテゴリ・手入力の記録、棒のツールチップとほかを押すと消える、月に切り替えて記憶、日数と月曜始まりの空き、今日の印、リングの周（129分 = 2周目を満たし3周目が9分ぶん重なる、45分 = 1周目だけ、70分 = 1周目＋2周目）とリングの中の日付、カレンダーのツールチップ（タップでも消えない）、記録の無い日、未来の日は押せない、さかのぼってもデータベースを読まない |
 | `t8_pause_new.js` | 今日は新出を休む: スイッチの状態、休むと単語・熟語の新出が0（期日の来た復習と添削カードは出る）、内訳・合計・バッジ・案内、`pauseDay` が今日の日付で保存、終わりの画面の案内、再開で新出が戻る。引数 `yesterday` で前日に休んだ記録が今日は効かないこと |
-| `t20_highlight.js` | 用語ハイライトの選び方: 「用語」ボタンで すべて → 覚えた語を除く（知っている・定着した語に印を出さない）→ なし、押した語の「この語は光らせない」（meta.hlHide に保存、なぞっただけでは出さない）、単語帳で戻す |
+| `t20_highlight.js` | 用語ハイライトの選び方: 「用語」ボタンで すべて → 覚えた語を除く（知っている・定着した語に印を出さない）→ なし。1.2.0 の「この語は光らせない」のボタンが無いこと、そのとき外した語（meta.hlHide）も光り、記録は消さないこと |
+| `t21_gen_settings.js` | 教材づくりの設定: 最初は 700・5〜12、プロンプトのコピーは「単語の設定」の2行だけが変わる、章を頼む文、おかしい語数はコピーしない、meta に保存して開き直しても残る、`hub/paper-reader-prompt.md` が `prompts/` と同じ |
 | `t9_skip_cap.js` | 復習しなかった日をとばす・1日の復習の上限。引数: `skip`（2日分ずれる・知らせ・meta を先に保存・閉じる・開き直しても二重にずれない）, `legacy`（lastReview の無い古い記録でもカードの last から判定）, `yesterday`（昨日復習していればずらさない）, `midnight`（開いたまま日付が変わったとき）, `cap`（上限5で期日の古い順に5枚、明日以降の数、revDone と lastReview の保存、設定で上限を変える・0 で上限なし） |
 | `t10_frozen_write.js` | 書くタブ: 保存済み（凍結された）要約でも「添削カードにする」「見ないで書き直す」が動いて保存される |
 | `t11_file_units.js` | ファイルで届く章（偽の fetch で `fixtures_files/` を配る）: index.json は起動時に1回、本文・全体図は必要なときだけファイルから、同じ ID はファイルを優先（データベースの本文は読まない）、既存の資料に足した章の並び、ファイルの全体図と章構成、単語帳・単語数、url の無い章にリンクを出さない。引数 `archived`（ファイルだけの資料をしまって起動 → 読まない・復習には出る・戻すと出る）, `nofile`（index.json が 404 → データベースだけで動く） |

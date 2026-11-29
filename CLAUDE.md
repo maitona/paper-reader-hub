@@ -49,14 +49,14 @@
 | `hub/manifest.webmanifest`・`hub/icons/` | 段階4: ホーム画面のアプリの名前とアイコン（`tools/make_icons.py` で作る） |
 | `hub/samples/` | 「見本で試す」の章ファイルと全体図。**自作の英文**（論文の引用ではない）。1.1.0 で分野別（`ml` 情報・`bio` 生物・`econ` 経済）を足した。一覧は `hub/index.html` の `SAMPLES`、足したら `sw.js` の `CORE` にも。空の今日の画面のボタンは1回で取り込み→読む画面（`imSampleQuick`）。README の動く画面は `tools/demo-gif.js` で作る |
 | `.github/workflows/pages.yml` | push / PR でテスト、main なら `hub/` を GitHub Pages に公開 |
-| `tests/` | jsdom の自動テスト 29 本（`run_all.sh`。t12/t13 が端末保存の部品（と段階7の端末版の案内）、t14 が教材の取り込み、t15 が書くタブの往復、t16 が PWA の部品と sw.js、t17 がバックアップの画面、t18 が2台の記録を合わせる、t19 が claude.ai からの移行、t20 が用語ハイライトの選び方）。`harness.js` の `makeDb` が `window.claude.use("db")` の偽物で、**端末保存の部品を作るときの手本になる** |
+| `tests/` | jsdom の自動テスト 30 本（`run_all.sh`。t12/t13 が端末保存の部品（と段階7の端末版の案内）、t14 が教材の取り込み、t15 が書くタブの往復、t16 が PWA の部品と sw.js、t17 がバックアップの画面、t18 が2台の記録を合わせる、t19 が claude.ai からの移行、t20 が用語ハイライトの選び方、t21 が教材づくりの設定）。`harness.js` の `makeDb` が `window.claude.use("db")` の偽物で、**端末保存の部品を作るときの手本になる** |
 | `tools/` | claude.ai 側で章を組み立てる Python（`build_unit.py`）と点検（`check_hub_data.py`）、全体図の見本（`ov_build_example.py`）。段階2で `hub/import.js` に移した（Python 版は比較用に残す）。段階6の `make_backup.py` は claude.ai のハブの写し（データベース＋同梱ファイル）からバックアップを作る（手順は `docs/migrate.md`、t19 が確かめる） |
 | `docs/hub-README.md` | 現在のハブの引き継ぎ資料（機能・データの形・コードの地図・守ること）。**4〜6節は必読** |
 | `docs/prompt-v7.md` | 現在の生成プロンプト（教材の作り方。章のデータファイルの書式は 5節） |
 | `docs/PLAN.md` | 作り替えの計画と段階 |
 | `docs/backup-format.md` | 段階4: バックアップのファイルの形（段階6の移行でも使う）。段階5の「合わせる」の決まり |
 | `docs/migrate.md` | 段階6: claude.ai のハブから教材と記録を移す手順と切り替え日の考え方 |
-| `prompts/` | 段階7: 他の人も使える教材づくりプロンプト（`paper-reader-prompt.md`。v7 から「ファイルを渡してアプリで取り込む」形にしたもの）と、その使い方（`README.md`）。アプリの「教材」ダイアログからリンクしている |
+| `prompts/` | 段階7（1.3.0 で `hub/paper-reader-prompt.md` に写しを置いた。アプリの「教材づくりの設定」が読み、単語の設定の2行に値を入れてコピーする。**プロンプトを直したら `cp prompts/paper-reader-prompt.md hub/` で写す**（t21 が確かめる））: 他の人も使える教材づくりプロンプト（`paper-reader-prompt.md`。v7 から「ファイルを渡してアプリで取り込む」形にしたもの）と、その使い方（`README.md`）。アプリの「教材」ダイアログからリンクしている |
 | `CHANGELOG.md` | 更新履歴（2026-11-28 にユーザーが希望）。**アプリを変える PR では、`hub/pwa.js` の `VERSION` を上げ、CHANGELOG の「これまでの更新: N 回」・表・節を足す**（t16 が先頭の版と回数をそろっているか確かめる）。番号は 大.機能.直し。画面は「保存」→「アプリの版」 |
 | `docs/terms.md`・`LICENSE` | 段階7: 利用規約と注意事項（アプリの「設定」からリンク）と、ソースコードの MIT ライセンス（2026-11-28 にユーザーが決定。教材には及ばない） |
 | `docs/usage.md`・`docs/images/` | 段階7: アプリの使い方と、README の画面写真（見本の教材で `tools/screenshots.js` が撮る。自作の英文だけ） |
@@ -67,10 +67,10 @@
 cd tests
 npm ci                                       # jsdom と fake-indexeddb
 python3 gen_fixtures.py
-HUB=$PWD/../hub/index.html sh run_all.sh    # 29本すべて OK（約90〜120秒）
+HUB=$PWD/../hub/index.html sh run_all.sh    # 30本すべて OK（約90〜120秒）
 ```
 
-2026-11-28 時点で、段階6の `hub/index.html` で 29 本すべて OK を確認済み（`HUB` を省くと `../hub/index.html` を使う）。
+2026-11-28 時点で、段階6の `hub/index.html` で 30 本すべて OK を確認済み（`HUB` を省くと `../hub/index.html` を使う）。
 `HUB` は絶対パスで渡す。機能を足したら、そのテストも足す（直す前の版で失敗することも確かめる）。
 
 ## 現在のハブが claude.ai に頼っている所（置き換える対象）
