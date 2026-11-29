@@ -32,7 +32,7 @@ Paper Reader Hub には教材が入っていません。読みたい論文の章
 ## 試しに見てみる
 
 アプリの「教材」→「見本で試す」で、見本の章（このアプリのために書いた英文）を取り込めます。
-見本のファイルは [`hub/samples/demo-unit.txt`](../hub/samples/demo-unit.txt) と [`hub/samples/demo-overview.json`](../hub/samples/demo-overview.json) です。プロンプトが作るファイルの形の見本にもなります。
+見本のファイルは [`hub/samples/`](../hub/samples/) にあります（`demo`＝論文の読み方、`ml`＝情報、`bio`＝生物、`econ`＝経済。それぞれ `-unit.txt` と `-overview.json`）。プロンプトが作るファイルの形の見本にもなります。
 
 ## 気をつけること
 

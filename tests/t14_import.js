@@ -136,7 +136,11 @@ async function ui() {
   ok(/まだありません/.test($("imList").textContent), "取り込んだ教材の一覧が空と出ない");
 
   // --- 見本で試す → 取り込む ---
-  $("imSample").click(); await delay(300);
+  $("imSample").click(); await delay(100);
+  const picks = [...$("imResult").querySelectorAll("[data-im-sample]")].map(b => b.dataset.imSample);
+  ok(picks.join() === "demo,ml,bio,econ", "見本の分野を選べない: " + picks);
+  ok(!t.fetches.some(p => p.startsWith("samples/")), "分野を選ぶ前に見本を読んだ");
+  $("imResult").querySelector('[data-im-sample="demo"]').click(); await delay(300);
   ok(t.fetches.includes("samples/demo-unit.txt") && t.fetches.includes("samples/demo-overview.json"), "見本を読まない: " + t.fetches);
   ok($("imResult").querySelectorAll(".im-item").length === 2, "点検の結果が2つ出ない");
   ok(/新しく追加/.test($("imResult").textContent) && /3 段落 · 16 語 · 表現 9/.test($("imResult").textContent), "点検の結果: " + $("imResult").textContent);
@@ -197,6 +201,15 @@ async function ui() {
   ok(await cardsOf() === nCards, "削除で記録が消えた");
   $("imClose").click(); $("tab-today").click(); await delay(150);
   ok(/まだ教材が登録されていません/.test($("sourceList").textContent), "削除のあと今日タブに残っている");
+
+  // --- 今日の画面から1回押すだけで見本を試す（分野別） ---
+  const quick = [...$("sourceList").querySelectorAll("[data-im-sample]")].map(b => b.dataset.imSample);
+  ok(quick.join() === "demo,ml,bio,econ", "空の今日の画面に見本のボタンが無い: " + quick);
+  $("sourceList").querySelector('[data-im-sample="bio"]').click(); await delay(800);
+  ok(!$("importDlg").open, "1回で試すのにダイアログが開いた");
+  const u2 = await dbDocs("units"), s2 = await dbDocs("sources");
+  ok(u2.has("sample-bio-1") && s2.has("sample-bio") && (await dbDocs("overviews")).has("sample-bio"), "生物の見本が入らない: " + [...u2.keys()]);
+  ok($("tab-read").getAttribute("aria-selected") === "true" && /Every cell in your body/.test($("rdBody").textContent), "読む画面に進まない: " + $("rdBody").textContent.slice(0, 80));
   await t.stop();
 
   // --- 4. claude.ai 版では出さない ---
@@ -206,8 +219,18 @@ async function ui() {
   c.w.close();
 }
 
+/* 見本はどれも、直す所も気になる所も無く取り込める */
+function checkSamples() {
+  for (const k of ["demo", "ml", "bio", "econ"]) {
+    const f = (n) => fs.readFileSync(path.join(SAMPLES, n), "utf8");
+    const r = I.analyze([{ name: k + "-unit.txt", text: f(k + "-unit.txt") }, { name: k + "-overview.json", text: f(k + "-overview.json") }], { units: {}, sources: {}, overviews: {} });
+    ok(r.ok && r.items.every(i => !i.errors.length && !i.warnings.length), "見本 " + k + " の点検: " + JSON.stringify(r.items.map(i => [i.errors, i.warnings])));
+  }
+}
+
 (async () => {
   compareWithPython();
+  checkSamples();
   checkErrors();
   await ui();
   done();

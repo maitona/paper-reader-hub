@@ -1,0 +1,84 @@
+# 見本の章のデータファイル（生物・細胞）。
+# 英文はこのアプリのために書いた自作の文章です（論文や教科書の引用ではありません）。
+id: sample-bio-1
+source: sample-bio
+label: 見本③ 生物 How Cells Make Proteins
+toc: 1, 2, 3
+source-title: How Cells Make Proteins（見本・生物）
+source-short: 見本・生物
+source-authors: Paper Reader Hub
+source-venue: 専門外の人にも読めるように書いた自作の文章
+source-kind: paper
+
+---
+sec: 1 Instructions in DNA
+en: Every cell in your body <t data-k='contain'>contains</t> DNA, a long molecule that stores the instructions for building proteins.
+  A section of DNA that <t data-k='encode'>encodes</t> one protein is called a <t>gene</t>.
+  However, DNA itself does not leave the <t>nucleus</t>.
+  Instead, the cell first makes a copy of the gene in the form of RNA, a process called <t>transcription</t>.
+  This copy carries the message out of the nucleus to where proteins are made.
+ja: あなたの体のすべての細胞は DNA を<strong>含んでいる</strong>。DNA は、タンパク質を作るための指示を蓄えている長い分子である。
+  1つのタンパク質を<strong>コードしている</strong> DNA の区間は、<strong>遺伝子</strong>と呼ばれる。
+  しかし、DNA そのものは<strong>核</strong>から出ない。
+  その代わりに、細胞はまず遺伝子の写しを RNA の形で作る。これは<strong>転写</strong>と呼ばれる過程である。
+  この写しが、その情報を核の外の、タンパク質が作られる場所へ運ぶ。
+note: <code>DNA, a long molecule that ...</code> のコンマの後ろは、DNA を言い換えて説明している（<strong>同格</strong>）。
+note: <code>A section of DNA that encodes one protein</code> までが長い主語。動詞は <code>is called</code>。
+note: <code>to where proteins are made</code> は、前置詞 <code>to</code> の後ろに <strong>where で始まる名詞節</strong>（〜する場所）が来ている。
+voc: contain | 動 | 含む
+voc: encode | 動 | （情報を）コードする、符号化する
+voc: gene | 名 | 遺伝子
+voc: nucleus | 名 | （細胞の）核
+voc: transcription | 名 | 転写
+phr: A is called B | AはBと呼ばれる | is called a gene | 用語を定義するときの基本の形
+phr: in the form of ~ | 〜の形で | in the form of RNA
+phr: a process called ~ | 〜と呼ばれる過程 | a process called transcription | 前の文の内容に名前を付けるときに使う
+
+---
+sec: 2 From RNA to Protein
+en: Outside the nucleus, the RNA <t data-k='bind'>binds</t> to a <t>ribosome</t>, a small machine made of RNA and proteins.
+  The ribosome reads the RNA three letters at a time.
+  Each group of three letters <t data-k='correspond'>corresponds</t> to one <t data-k='amino acid'>amino acid</t>,
+  and the ribosome links the amino acids together in the order <t data-k='specify'>specified</t> by the RNA.
+  This step is called <t>translation</t>, because the message is translated from the language of RNA into the language of proteins.
+ja: 核の外で、RNA は<strong>リボソーム</strong>に<strong>結合する</strong>。リボソームは RNA とタンパク質でできた小さな機械である。
+  リボソームは RNA を一度に3文字ずつ読む。
+  3文字のそれぞれの組は1つの<strong>アミノ酸</strong>に<strong>対応し</strong>、
+  リボソームは RNA によって<strong>指定された</strong>順番にアミノ酸をつなげていく。
+  この段階は<strong>翻訳</strong>と呼ばれる。なぜなら、情報が RNA の言葉からタンパク質の言葉へ翻訳されるからである。
+note: <code>a small machine made of RNA and proteins</code> の <code>made</code> は<strong>過去分詞</strong>で、前の <code>machine</code> を後ろから説明している。
+note: <code>three letters at a time</code> の <strong>at a time</strong> は「一度に」。
+note: <code>in the order specified by the RNA</code> も過去分詞 <code>specified</code> が <code>the order</code> を後ろから説明している。
+voc: bind | 動 | 結合する（bind to ~ で「〜に結合する」）
+voc: ribosome | 名 | リボソーム
+voc: correspond | 動 | 対応する
+voc: amino acid | 名 | アミノ酸
+voc: specify | 動 | 指定する
+voc: translation | 名 | 翻訳
+phr: A corresponds to B | AはBに対応する | corresponds to one amino acid | 前置詞は to
+phr: at a time | 一度に（〜ずつ） | three letters at a time
+phr: translate A from B into C | AをBからCへ翻訳する | translated from the language of RNA into the language of proteins
+
+---
+sec: 3 When a Letter Changes
+en: Sometimes a single letter in a gene is changed. Such a change is called a <t>mutation</t>.
+  Because one group of three letters may now <t>code</t> for a different amino acid, the protein may change as well.
+  In many cases, the effect is small or even <t data-k='harmless'>harmless</t>.
+  In others, however, the protein can no longer fold into its correct shape and loses its <t>function</t>.
+  This is one reason why some diseases are <t data-k='inherit'>inherited</t> from parents.
+ja: ときどき、遺伝子の中の1文字だけが変わることがある。そのような変化は<strong>突然変異</strong>と呼ばれる。
+  3文字の1つの組が別のアミノ酸を<strong>コードする</strong>ようになるかもしれないので、タンパク質も同じように変わるかもしれない。
+  多くの場合、その影響は小さいか、<strong>害がない</strong>ことさえある。
+  しかし別の場合には、タンパク質がもはや正しい形に折りたたまれず、その<strong>働き</strong>を失う。
+  これが、ある病気が親から<strong>受け継がれる</strong>理由の1つである。
+note: <code>In many cases ... In others, however, ...</code> は「多くの場合は〜。しかし別の場合には…」と<strong>対比</strong>する決まった形。<code>others</code> は <code>other cases</code> のこと。
+note: <code>can no longer fold</code> の <strong>no longer</strong> は「もはや〜ない」。
+note: <code>This is one reason why ...</code> の <strong>why</strong> は <code>reason</code> を説明する<strong>関係副詞</strong>。
+voc: mutation | 名 | 突然変異
+voc: code | 動 | コードする（code for ~ で「〜を指定する」）
+voc: harmless | 形 | 害のない
+voc: function | 名 | 働き、機能
+voc: inherit | 動 | 受け継ぐ、遺伝する
+phr: as well | 〜もまた | the protein may change as well | 文の最後に置く
+phr: no longer ~ | もはや〜ない | can no longer fold
+phr: This is one reason why ~ | これが〜の理由の1つだ | This is one reason why some diseases are inherited | 原因と結果をつなぐときに使う

@@ -3,7 +3,7 @@
 **読みたい論文が、そのまま英語の教材になる。**
 英語の論文を「訳に頼らず、英語のまま読める」ようになるための、スマホ向けの学習アプリです。
 
-**[アプリを開く](https://maitona.github.io/paper-reader-hub/)** ・ [使い方](docs/usage.md) ・ [教材の作り方](prompts/README.md) ・ [利用規約と注意事項](docs/terms.md) ・ [更新履歴](CHANGELOG.md)
+**[アプリを開く](https://maitona.github.io/paper-reader-hub/)**（登録なし・無料。開いて「見本」を押せば、30秒で試せます） ・ [使い方](docs/usage.md) ・ [教材の作り方](prompts/README.md) ・ [利用規約と注意事項](docs/terms.md) ・ [更新履歴](CHANGELOG.md)
 
 ## こんな人のためのアプリです
 
@@ -15,13 +15,19 @@
 英語の力は、中級（TOEIC 600〜700 点くらい）を想定しています。
 
 <p>
+  <img src="docs/images/demo.gif" width="260" alt="動く画面: 初めて開いた画面で「情報」の見本を押すと読む画面に進み、語の意味・訳・構文解説を開き、復習カードで覚える">
+</p>
+
+<sub>初めて開いた画面で分野を選ぶだけで、見本の章が入ります（情報・生物・経済・論文の読み方の4つ）。</sub>
+
+<p>
   <img src="docs/images/read-light.png" width="200" alt="読む画面: 英文の下に訳と構文解説を開いたところ">
   <img src="docs/images/review-dark.png" width="200" alt="復習画面: 単語カードと、その語が出てきた元の文">
   <img src="docs/images/import-light.png" width="200" alt="教材の取り込み: ファイルを点検した結果">
   <img src="docs/images/write-light.png" width="200" alt="書く画面: 要約の添削を自分の AI に頼む手順">
 </p>
 
-<sub>画面の英文は、このアプリのために書いた見本です（論文からの引用ではありません）。</sub>
+<sub>画面と動画の英文は、このアプリのために書いた見本です（論文からの引用ではありません）。</sub>
 
 ## ほかの英語学習アプリと違うところ
 
@@ -51,8 +57,8 @@
 
 ## はじめかた
 
-1. スマホで[アプリ](https://maitona.github.io/paper-reader-hub/)を開き、ホーム画面に追加する
-2. 「教材」→「見本で試す」で、見本の章を入れて触ってみる
+1. スマホで[アプリ](https://maitona.github.io/paper-reader-hub/)を開き、最初の画面の見本（情報・生物・経済・論文の読み方）から1つ押して触ってみる。登録はいりません
+2. 気に入ったら、ホーム画面に追加する
 3. 自分の AI に[教材づくりプロンプト](prompts/README.md)を設定し、読みたい論文の章を教材にしてもらって取り込む
 
 くわしくは[使い方](docs/usage.md)を見てください。

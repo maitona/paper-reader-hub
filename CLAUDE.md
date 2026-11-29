@@ -47,7 +47,7 @@
 | `hub/merge.js` | 段階5: バックアップを読み込むときに、今の端末の中身と「合わせる」（`HubMerge.merge(cur, inc)`。カードは新しい方、学習時間は端末ごと、復習しなかった日のずらし過ぎを戻す）。画面は「保存」ダイアログの「合わせる」（`apApply("merge")`）。決まりは `docs/backup-format.md`。t18 が確かめる |
 | `hub/sw.js` | 段階4: Service Worker。アプリのファイルは**まずネット**（`cache: "no-cache"`、4秒で写しへ）、通信できないときだけ写しを返す。公開のたびに `__BUILD__` が置き換わり、古い版の写しを消す。**写すファイルを足したら `CORE` に足す**（t16 が確かめる） |
 | `hub/manifest.webmanifest`・`hub/icons/` | 段階4: ホーム画面のアプリの名前とアイコン（`tools/make_icons.py` で作る） |
-| `hub/samples/` | 「見本で試す」の章ファイルと全体図。**自作の英文**（論文の引用ではない） |
+| `hub/samples/` | 「見本で試す」の章ファイルと全体図。**自作の英文**（論文の引用ではない）。1.1.0 で分野別（`ml` 情報・`bio` 生物・`econ` 経済）を足した。一覧は `hub/index.html` の `SAMPLES`、足したら `sw.js` の `CORE` にも。空の今日の画面のボタンは1回で取り込み→読む画面（`imSampleQuick`）。README の動く画面は `tools/demo-gif.js` で作る |
 | `.github/workflows/pages.yml` | push / PR でテスト、main なら `hub/` を GitHub Pages に公開 |
 | `tests/` | jsdom の自動テスト 28 本（`run_all.sh`。t12/t13 が端末保存の部品（と段階7の端末版の案内）、t14 が教材の取り込み、t15 が書くタブの往復、t16 が PWA の部品と sw.js、t17 がバックアップの画面、t18 が2台の記録を合わせる、t19 が claude.ai からの移行）。`harness.js` の `makeDb` が `window.claude.use("db")` の偽物で、**端末保存の部品を作るときの手本になる** |
 | `tools/` | claude.ai 側で章を組み立てる Python（`build_unit.py`）と点検（`check_hub_data.py`）、全体図の見本（`ov_build_example.py`）。段階2で `hub/import.js` に移した（Python 版は比較用に残す）。段階6の `make_backup.py` は claude.ai のハブの写し（データベース＋同梱ファイル）からバックアップを作る（手順は `docs/migrate.md`、t19 が確かめる） |
