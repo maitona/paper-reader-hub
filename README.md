@@ -108,7 +108,7 @@ flowchart LR
 
 - HTML / CSS / JavaScript（フレームワーク・ビルド無し。本体は1つの `index.html` と、役割ごとの小さな部品）
 - IndexedDB、Service Worker、Web App Manifest、Web Speech API（読み上げ）、`navigator.storage.persist()`
-- テスト: Node.js ＋ [jsdom](https://github.com/jsdom/jsdom) ＋ [fake-indexeddb](https://github.com/dumbmatter/fakeIndexedDB) で、画面を実際に操作する自動テスト 28 本（[`tests/`](tests/)）
+- テスト: Node.js ＋ [jsdom](https://github.com/jsdom/jsdom) ＋ [fake-indexeddb](https://github.com/dumbmatter/fakeIndexedDB) で、画面を実際に操作する自動テスト 29 本（[`tests/`](tests/)）
 - CI / 公開: GitHub Actions（push と PR でテスト、main なら GitHub Pages に公開。公開のたびに版の印を入れる）
 - 補助: Python（教材の組み立て・点検の元の版、アイコン作り、claude.ai 版からの移行）、Playwright（画面写真）
 
@@ -134,7 +134,7 @@ cd hub && python3 -m http.server 8000     # http://localhost:8000/ で開く
 cd tests
 npm ci
 python3 gen_fixtures.py                    # テスト用の教材（意味の無い語）を作る
-HUB=$PWD/../hub/index.html sh run_all.sh   # 28 本
+HUB=$PWD/../hub/index.html sh run_all.sh   # 29 本
 ```
 
 ## ライセンスと注意

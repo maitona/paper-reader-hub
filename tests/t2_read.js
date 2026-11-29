@@ -56,10 +56,11 @@ const [UID, U] = units[idx], [NEXT, NU] = units[idx + 1], N = U.blocks.length, P
   ok($("rdTip").classList.contains("show") && $("rdTip").querySelector(".tt-mean").textContent.length > 0, "ツールチップが出ない");
   click($("rdHead"));
   ok(!$("rdTip").classList.contains("show"), "ほかを押してもツールチップが消えない");
-  click($("rdBar").querySelector('[data-target="term"]'));
+  click($("rdBar").querySelector('[data-target="term"]')); click($("rdBar").querySelector('[data-target="term"]')); // すべて → 覚えた語を除く → なし
   click(tt);
   ok(!$("rdTip").classList.contains("show") && $("rdBody").classList.contains("terms-off"), "用語ハイライトを切っても出る");
   click($("rdBar").querySelector('[data-target="term"]'));
+  ok(!$("rdBody").classList.contains("terms-off"), "用語ハイライトが すべて に戻らない");
 
   // --- 段落6まで読み進める → 進み具合が保存される ---
   scroll.y = 100 + 5 * PH - 60 + 10; w.dispatchEvent(new w.Event("scroll"));

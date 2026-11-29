@@ -36,7 +36,7 @@
 |---|---|
 | 教材（`sources` `units` `texts` `overviews`） | 片方にしか無い物は足す。両方にあれば今の端末の方（章は `units` と `texts` を組で決める）。中身が違う章の数を画面で知らせる |
 | 復習カード（`srs-0`〜`7`） | カードごとに `last`（最後に学習した時刻）が新しい方。片方にしか無いカードは足す |
-| `meta` | 設定は今の端末のまま。今日の数（`newDone` `reviewsDone` `phrDone` `fixAdded` `revDone`）は同じ `day` なら大きい方、違えば新しい日の方。`lastReview` `skipThrough` `capDay` `pauseDay` は新しい方。`shiftNote` は今の端末の分（`fixed: true` を付ける） |
+| `meta` | 設定（読む画面で光らせない語 `hlHide` も含む）は今の端末のまま。今日の数（`newDone` `reviewsDone` `phrDone` `fixAdded` `revDone`）は同じ `day` なら大きい方、違えば新しい日の方。`lastReview` `skipThrough` `capDay` `pauseDay` は新しい方。`shiftNote` は今の端末の分（`fixed: true` を付ける） |
 | `time-` | 日ごと・端末 ID ごとに足し合わせる。同じ端末の同じ日が両方にあれば項目ごとに大きい方 |
 | `log-` | 1件ずつ足す。両方にあれば消した方（`del`）、次に `at` が新しい方 |
 | `sum-` | 1件ずつ足す。両方にあれば `at` / `rewriteAt` の新しい方。`res.correctedJa` が片方だけなら足す |
