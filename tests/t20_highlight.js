@@ -1,7 +1,7 @@
 // 用語ハイライトの選び方（1.2.0）
 // 読む画面の「用語」ボタンで すべて → 覚えた語を除く → なし を切り替える（この端末の localStorage hub-rd-terms）。
 // 覚えた語 = 「知っている」にした語と、定着（間隔3週以上）した語。
-// 1.2.0 にあった「この語は光らせない」は 1.2.1 で外した（そのとき外した語も光る。meta.hlHide は消さずに残す）。
+// 1.2.0 にあった「この語は光らせない」は 1.3.0 で外した（そのとき外した語も光る。meta.hlHide は消さずに残す）。
 const H = require("./harness");
 const fix = H.loadFixtures();
 const DAY = 86400000;
@@ -53,7 +53,7 @@ const savedMeta = () => t.userStore.get("meta") || {};
   click(termBtn());
   ok(termBtn().textContent === "用語: すべて" && !$("rdBody").classList.contains("terms-off") && !off(KNOWN), "4回目で すべて に戻らない");
 
-  // --- 1.2.0 の「この語は光らせない」は 1.2.1 で外した。そのとき外した語（meta.hlHide）も光る・記録は消さない ---
+  // --- 1.2.0 の「この語は光らせない」は 1.3.0 で外した。そのとき外した語（meta.hlHide）も光る・記録は消さない ---
   click(tOf(HIDE));
   ok($("rdTip").classList.contains("show") && !$("rdTip").querySelector("button"), "意味の枠にボタンが残っている");
   ok(!off(HIDE), "1.2.0 で外した語が光らない");

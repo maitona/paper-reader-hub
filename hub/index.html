@@ -627,6 +627,11 @@ dialog.wide { width: min(720px, calc(100vw - 16px)); max-height: calc(100dvh - 2
 .im-pick label.btn { display: inline-block; cursor: pointer; }
 .im-paste summary { cursor: pointer; font-size: .86rem; color: var(--indigo); }
 .im-paste textarea { margin: 8px 0; font-family: var(--mono); font-size: .8rem; }
+.im-gen-body { margin-top: 8px; display: grid; gap: 8px; }
+.im-gen-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .86rem; }
+.im-gen-row .field { width: auto; }
+.im-gen-row input[type="number"] { width: 4.6em; }
+.im-gen-row input[type="text"] { flex: 1 1 10em; }
 .im-item { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; margin-top: 10px; background: var(--bg); min-width: 0; }
 .im-item.bad { border-color: color-mix(in srgb, var(--rose) 50%, var(--rule)); }
 .im-item-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
@@ -990,6 +995,19 @@ dialog.wide { width: min(720px, calc(100vw - 16px)); max-height: calc(100dvh - 2
       <button class="textbtn" type="button" id="imSample">見本で試す</button>
     </div>
     <p class="note" style="margin:6px 0 0">章のデータファイルの作り方: <a class="link" href="https://github.com/maitona/paper-reader-hub/blob/main/prompts/README.md" target="_blank" rel="noopener">教材づくりプロンプトと手順</a></p>
+    <details class="im-paste" id="imGenBox">
+      <summary>教材づくりの設定（下線を付ける単語の難しさと数）</summary>
+      <div class="im-gen-body">
+        <div class="im-gen-row"><span>一般語の難しさ: TOEIC</span><select class="field" id="imGenToeic"><option value="400">400</option><option value="450">450</option><option value="500">500</option><option value="550">550</option><option value="600">600</option><option value="650">650</option><option value="700">700</option><option value="750">750</option><option value="800">800</option><option value="850">850</option><option value="900">900</option><option value="950">950</option></select><span>点を超える語</span></div>
+        <div class="im-gen-row"><span>1ブロックあたり</span><input class="field" type="number" id="imGenMin" min="1" max="30" step="1" inputmode="numeric"><span>〜</span><input class="field" type="number" id="imGenMax" min="1" max="30" step="1" inputmode="numeric"><span>語</span></div>
+        <p class="note" style="margin:0">分野の専門用語は、この数に収まる範囲で入ります。ここで選んだ語が、読む画面の下線・英単語の欄・単語の復習カードに入ります。</p>
+        <div class="im-acts"><button class="btn small primary" type="button" id="imGenPrompt">プロンプトをコピー</button></div>
+        <p class="note" style="margin:0">いまの設定が入った教材づくりプロンプトの全文です。claude.ai のプロジェクトの「指示」に貼ります（設定を変えたら貼り直します）。</p>
+        <div class="im-gen-row"><span>頼む章</span><input class="field" type="text" id="imGenUnit" placeholder="例: II-A（空でもよい）" autocomplete="off"></div>
+        <div class="im-acts"><button class="btn small" type="button" id="imGenAsk">章を頼む文をコピー</button></div>
+        <p class="note" style="margin:0">その章だけ設定を変えたいときに。プロンプトは貼り直さず、この文を論文と一緒に送ります。</p>
+      </div>
+    </details>
     <details class="im-paste" id="imPasteBox">
       <summary>文字を貼り付けて取り込む</summary>
       <textarea class="area" id="imPaste" rows="7" spellcheck="false" placeholder="id: smith2021-2a&#10;source: smith2021&#10;label: …&#10;toc: …&#10;&#10;---&#10;sec: …&#10;en: …"></textarea>
@@ -2797,7 +2815,7 @@ $("rdHead").addEventListener("click", (e) => {
 /* ---------- 用語ハイライトの選び方 ----------
    どの語に印を付けるかは教材を作るときに決まる（英文の <t>）。ここでは、その中から光らせない語を選ぶ。
    hub-rd-terms（この端末）: on = すべて / fresh = 覚えた語（知っている・定着）を除く / off = なし
-   （1.2.0 の「この語は光らせない」は 1.2.1 で外した。そのとき meta.hlHide に入った語は使わないが、消さずに残す） */
+   （1.2.0 の「この語は光らせない」は 1.3.0 で外した。そのとき meta.hlHide に入った語は使わないが、消さずに残す） */
 const HL_LABEL = { on: "用語: すべて", fresh: "用語: 覚えた語を除く", off: "用語: なし" };
 const HL_NEXT = { on: "fresh", fresh: "off", off: "on" };
 function hlMode() { const v = lsGet("hub-rd-terms", "on"); return HL_LABEL[v] ? v : "on"; }
@@ -3608,6 +3626,61 @@ async function imSampleInputs(key) {
   if (!u || !o) { toast("見本を読み込めませんでした。通信状態を確かめてください。"); return null; }
   return [{ name: x.unit + "（見本）", text: u }, { name: x.ov + "（見本）", text: o }];
 }
+/* ---------- 教材づくりの設定（単語の難しさと数）----------
+   meta.genToeic / genMin / genMax に覚える。プロンプトの全文は同じ場所の paper-reader-prompt.md
+   （prompts/ の写し。t21 が同じか確かめる）の「単語の設定」の2行に値を入れてコピーする */
+const GEN_DEF = { toeic: 700, min: 5, max: 12 };
+function genSettings() {
+  const m = S.meta || {}, int = (v, d) => (Number.isInteger(v) ? v : d);
+  const toeic = int(m.genToeic, GEN_DEF.toeic), min = int(m.genMin, GEN_DEF.min), max = int(m.genMax, GEN_DEF.max);
+  return { toeic, min, max };
+}
+function genFill() {
+  const g = genSettings();
+  $("imGenToeic").value = String(g.toeic); $("imGenMin").value = String(g.min); $("imGenMax").value = String(g.max);
+}
+/* 入っている値を読む。おかしいときは null（理由を知らせる） */
+function genRead() {
+  const toeic = parseInt($("imGenToeic").value, 10), min = parseInt($("imGenMin").value, 10), max = parseInt($("imGenMax").value, 10);
+  if (!(min >= 1 && min <= 30 && max >= 1 && max <= 30)) { toast("語数は 1〜30 の数で入れてください。"); return null; }
+  if (min > max) { toast("語数は「少ない方 〜 多い方」の順に入れてください。"); return null; }
+  return { toeic: toeic >= 400 && toeic <= 950 ? toeic : GEN_DEF.toeic, min, max };
+}
+function genSave() {
+  const g = genRead(); if (!g) return null;
+  const m = meta();
+  if (m.genToeic !== g.toeic || m.genMin !== g.min || m.genMax !== g.max) { m.genToeic = g.toeic; m.genMin = g.min; m.genMax = g.max; markMeta(); }
+  return g;
+}
+const genLevel = (g) => `TOEIC ${g.toeic}点を超える語`, genCount = (g) => `${g.min}〜${g.max}語`;
+let genPromptText = null;
+function genLoadPrompt() {
+  if (genPromptText) return Promise.resolve(genPromptText);
+  return Promise.resolve().then(() => fetch("paper-reader-prompt.md", { cache: "no-cache" }))
+    .then(r => (r && r.ok ? r.text() : null)).catch(() => null).then(t => { if (t) genPromptText = t; return t; });
+}
+function genPrompt(text, g) {
+  const a = /(- 入れる一般語の難しさ: )\*\*[^*\n]+\*\*/, b = /(- 1ブロックあたりの語数: )\*\*[^*\n]+\*\*/;
+  if (!a.test(text) || !b.test(text)) return null;
+  return text.replace(a, (_, h) => h + "**" + genLevel(g) + "**").replace(b, (_, h) => h + "**" + genCount(g) + "**");
+}
+function genAsk(g, unit) {
+  const u = String(unit || "").trim();
+  return (u ? `${u} をお願いします。\n` : "") + `この章の単語の設定: 一般語は${genLevel(g)}、1ブロックあたり${genCount(g)}。`;
+}
+$("imGenBox").addEventListener("toggle", () => { if ($("imGenBox").open) { genFill(); genLoadPrompt(); } });
+["imGenToeic", "imGenMin", "imGenMax"].forEach(id => $(id).addEventListener("change", () => { genSave(); }));
+$("imGenPrompt").addEventListener("click", async () => {
+  const g = genSave(); if (!g) return;
+  const text = await genLoadPrompt();
+  const full = text && genPrompt(text, g);
+  if (!full) { toast("プロンプトを読み込めませんでした。通信状態を確かめてください。"); return; }
+  toast(await imCopyText(full) ? `プロンプトをコピーしました（${genLevel(g)}・${genCount(g)}）。プロジェクトの「指示」に貼ってください。` : "コピーできませんでした。");
+});
+$("imGenAsk").addEventListener("click", async () => {
+  const g = genSave(); if (!g) return;
+  toast(await imCopyText(genAsk(g, $("imGenUnit").value)) ? "頼む文をコピーしました。論文と一緒に自分の Claude に送ってください。" : "コピーできませんでした。");
+});
 $("imSample").addEventListener("click", () => { IM.pending = null; IM.done = null; IM.pick = !IM.pick; renderImResult(); });
 /* 今日の画面（教材が空のとき）から: 1回押すだけで見本を取り込み、読む画面に進む */
 async function imSampleQuick(key) {
