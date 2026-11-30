@@ -90,7 +90,7 @@
 | [`run_all.sh`](../tests/run_all.sh) | すべてのテストを動かす |
 | [`harness.js`](../tests/harness.js) | テストの共通部品（ブラウザの代わりの jsdom と、データベースの偽物） |
 | [`gen_fixtures.py`](../tests/gen_fixtures.py)・[`prep_fixtures.py`](../tests/prep_fixtures.py) | テスト用の教材（意味の無い語）を作る |
-| `t1_…js` 〜 `t22_…js` | 1本ずつのテスト。何を確かめるかは [CLAUDE.md](../CLAUDE.md) の表と各ファイルの先頭 |
+| `t1_…js` 〜 `t23_…js` | 1本ずつのテスト。何を確かめるかは [CLAUDE.md](../CLAUDE.md) の表と各ファイルの先頭 |
 
 ### [`tools/`](../tools/) 道具
 
