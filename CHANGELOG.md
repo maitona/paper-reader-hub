@@ -7,7 +7,7 @@
 
 | 版 | 日付 | ひとことで | PR |
 |---|---|---|---|
-| **1.3.2** | 2026-11-30 | 「設定」「教材」「保存」の画面を、外を押して閉じられるように | [#PRNUM](https://github.com/maitona/paper-reader-hub/pull/PRNUM) |
+| **1.3.2** | 2026-11-30 | 「設定」「教材」「保存」の画面を、外を押して閉じられるように | [#22](https://github.com/maitona/paper-reader-hub/pull/22) |
 | 1.3.1 | 2026-11-30 | iPhone で入力欄を押したときに画面が拡大されたままになるのを直した | [#20](https://github.com/maitona/paper-reader-hub/pull/20) |
 | 1.3.0 | 2026-11-29 | 「この語は光らせない」を外し、アプリで単語の難しさと語数を選んで教材づくりプロンプトに入れられるように | [#17](https://github.com/maitona/paper-reader-hub/pull/17) |
 | 1.2.0 | 2026-11-29 | 読む画面の用語ハイライトを「覚えた語を除く」にしたり、1語ずつ外したりできるように | [#16](https://github.com/maitona/paper-reader-hub/pull/16) |
