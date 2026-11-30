@@ -12,7 +12,7 @@
 | どんなアプリか、画面の様子 | [README](../README.md) |
 | アプリを開く | [公開版](https://maitona.github.io/paper-reader-hub/) |
 | ホーム画面への追加、毎日の使い方、困ったとき | [使い方](usage.md)（1節 はじめに・3節 毎日の使い方・7節 困ったとき） |
-| 教材（章のデータファイル）を自分の AI に作ってもらう | [教材の作り方](../prompts/README.md) と [教材づくりプロンプト](../prompts/paper-reader-prompt.md) |
+| 教材を作って取り込む（はじめから順番に、画面写真つき） | [教材の作り方と取り込み方](../prompts/README.md)（指示文の本体は [教材づくりプロンプト](../prompts/paper-reader-prompt.md)） |
 | 書くタブの添削を自分の AI に頼む | [使い方](usage.md) の 4節 |
 | バックアップ、パソコンとスマホの両方で使う | [使い方](usage.md) の 5・6節 |
 | 記録の保存・個人情報・著作権などの約束ごと | [利用規約と注意事項](terms.md) |
@@ -64,7 +64,7 @@
 
 | ファイル | 中身 |
 |---|---|
-| [`README.md`](../prompts/README.md) | 教材の作り方（自分の AI の設定、章の頼み方、取り込み方） |
+| [`README.md`](../prompts/README.md) | 教材の作り方と取り込み方（最初に1回だけの準備、章の頼み方、アプリへの取り込み、困ったとき。画面写真つき） |
 | [`paper-reader-prompt.md`](../prompts/paper-reader-prompt.md) | 教材づくりプロンプト（AI に貼る指示文）の本体 |
 
 ### [`docs/`](./) 文書
@@ -81,7 +81,7 @@
 | [`hub-README.md`](hub-README.md) | claude.ai 版のハブの引き継ぎ資料（機能・データの形・コードの地図） |
 | [`prompt-v7.md`](prompt-v7.md) | claude.ai 版で使っていた生成プロンプト（今の教材づくりプロンプトの元） |
 | [`plan-token-2026-11.md`](plan-token-2026-11.md) | claude.ai 版のころの、トークン削減の計画（記録として残している） |
-| [`images/`](images/) | README の画面写真と動く画面（見本の教材で撮ったもの） |
+| [`images/`](images/) | README の画面写真と動く画面、教材の取り込み方の画面写真（`guide-*.png`）。どれも見本の教材で撮ったもの |
 
 ### [`tests/`](../tests/) 自動テスト
 
@@ -101,6 +101,7 @@
 | [`make_backup.py`](../tools/make_backup.py) | claude.ai 版のハブの写しからバックアップを作る（[移行](migrate.md)で使う） |
 | [`make_icons.py`](../tools/make_icons.py) | アプリのアイコンを作る |
 | [`screenshots.js`](../tools/screenshots.js)・[`demo-gif.js`](../tools/demo-gif.js) | README の画面写真と動く画面を撮る |
+| [`import-guide-shots.js`](../tools/import-guide-shots.js) | [教材の作り方と取り込み方](../prompts/README.md)の画面写真を撮る（押す所を赤い枠で囲む） |
 
 ### [`.github/workflows/`](../.github/workflows/)
 
