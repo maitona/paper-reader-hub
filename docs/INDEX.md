@@ -17,7 +17,7 @@
 | バックアップ、パソコンとスマホの両方で使う | [使い方](usage.md) の 5・6節 |
 | 記録の保存・個人情報・著作権などの約束ごと | [利用規約と注意事項](terms.md) |
 | これまでに何が変わったか、今の版 | [更新履歴](../CHANGELOG.md) |
-| このアプリをまねした・パクったアプリを見つけたとき | [アプリをまねされたときの対処](copycat.md)（準備中。別の PR で追加します） |
+| このアプリをまねした・パクったアプリを見つけたとき | [アプリをまねされたときの対処](copycat.md) |
 
 ### コードを読む人・直す人
 
@@ -74,7 +74,7 @@
 | [`INDEX.md`](INDEX.md) | この目次 |
 | [`usage.md`](usage.md) | アプリの使い方 |
 | [`terms.md`](terms.md) | 利用規約と注意事項 |
-| [`copycat.md`](copycat.md) | アプリをまねされたときの対処（準備中） |
+| [`copycat.md`](copycat.md) | アプリをまねされたときの対処（MIT ライセンスで許していること、証拠の残し方、申し立ての窓口、相談先） |
 | [`PLAN.md`](PLAN.md) | 作り替えの計画と段階（段階0〜7） |
 | [`backup-format.md`](backup-format.md) | バックアップのファイルの形と「合わせる」決まり |
 | [`migrate.md`](migrate.md) | claude.ai 版のハブからの移行の手順 |
@@ -90,7 +90,7 @@
 | [`run_all.sh`](../tests/run_all.sh) | すべてのテストを動かす |
 | [`harness.js`](../tests/harness.js) | テストの共通部品（ブラウザの代わりの jsdom と、データベースの偽物） |
 | [`gen_fixtures.py`](../tests/gen_fixtures.py)・[`prep_fixtures.py`](../tests/prep_fixtures.py) | テスト用の教材（意味の無い語）を作る |
-| `t1_…js` 〜 `t21_…js` | 1本ずつのテスト。何を確かめるかは [CLAUDE.md](../CLAUDE.md) の表と各ファイルの先頭 |
+| `t1_…js` 〜 `t22_…js` | 1本ずつのテスト。何を確かめるかは [CLAUDE.md](../CLAUDE.md) の表と各ファイルの先頭 |
 
 ### [`tools/`](../tools/) 道具
 
