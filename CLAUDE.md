@@ -49,7 +49,7 @@
 | `hub/manifest.webmanifest`・`hub/icons/` | 段階4: ホーム画面のアプリの名前とアイコン（`tools/make_icons.py` で作る） |
 | `hub/samples/` | 「見本で試す」の章ファイルと全体図。**自作の英文**（論文の引用ではない）。1.1.0 で分野別（`ml` 情報・`bio` 生物・`econ` 経済）を足した。一覧は `hub/index.html` の `SAMPLES`、足したら `sw.js` の `CORE` にも。空の今日の画面のボタンは1回で取り込み→読む画面（`imSampleQuick`）。README の動く画面は `tools/demo-gif.js` で作る |
 | `.github/workflows/pages.yml` | push / PR でテスト、main なら `hub/` を GitHub Pages に公開 |
-| `tests/` | jsdom の自動テスト 30 本（`run_all.sh`。t12/t13 が端末保存の部品（と段階7の端末版の案内）、t14 が教材の取り込み、t15 が書くタブの往復、t16 が PWA の部品と sw.js、t17 がバックアップの画面、t18 が2台の記録を合わせる、t19 が claude.ai からの移行、t20 が用語ハイライトの選び方、t21 が教材づくりの設定）。`harness.js` の `makeDb` が `window.claude.use("db")` の偽物で、**端末保存の部品を作るときの手本になる** |
+| `tests/` | jsdom の自動テスト 31 本（`run_all.sh`。t12/t13 が端末保存の部品（と段階7の端末版の案内）、t14 が教材の取り込み、t15 が書くタブの往復、t16 が PWA の部品と sw.js、t17 がバックアップの画面、t18 が2台の記録を合わせる、t19 が claude.ai からの移行、t20 が用語ハイライトの選び方、t21 が教材づくりの設定、t22 が iPhone の Safari で困ること（入力欄の拡大・ホーム画面のアイコン））。`harness.js` の `makeDb` が `window.claude.use("db")` の偽物で、**端末保存の部品を作るときの手本になる** |
 | `tools/` | claude.ai 側で章を組み立てる Python（`build_unit.py`）と点検（`check_hub_data.py`）、全体図の見本（`ov_build_example.py`）。段階2で `hub/import.js` に移した（Python 版は比較用に残す）。段階6の `make_backup.py` は claude.ai のハブの写し（データベース＋同梱ファイル）からバックアップを作る（手順は `docs/migrate.md`、t19 が確かめる） |
 | `docs/INDEX.md` | リポジトリの目次（知りたいことから探す表と、フォルダごとの中身）。README からリンク。**文書やファイルを足したら目次にも足す** |
 | `docs/hub-README.md` | 現在のハブの引き継ぎ資料（機能・データの形・コードの地図・守ること）。**4〜6節は必読** |
@@ -68,7 +68,7 @@
 cd tests
 npm ci                                       # jsdom と fake-indexeddb
 python3 gen_fixtures.py
-HUB=$PWD/../hub/index.html sh run_all.sh    # 30本すべて OK（約90〜120秒）
+HUB=$PWD/../hub/index.html sh run_all.sh    # 31本すべて OK（約90〜120秒）
 ```
 
 2026-11-28 時点で、段階6の `hub/index.html` で 30 本すべて OK を確認済み（`HUB` を省くと `../hub/index.html` を使う）。

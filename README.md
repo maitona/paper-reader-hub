@@ -108,7 +108,7 @@ flowchart LR
 
 - HTML / CSS / JavaScript（フレームワーク・ビルド無し。本体は1つの `index.html` と、役割ごとの小さな部品）
 - IndexedDB、Service Worker、Web App Manifest、Web Speech API（読み上げ）、`navigator.storage.persist()`
-- テスト: Node.js ＋ [jsdom](https://github.com/jsdom/jsdom) ＋ [fake-indexeddb](https://github.com/dumbmatter/fakeIndexedDB) で、画面を実際に操作する自動テスト 30 本（[`tests/`](tests/)）
+- テスト: Node.js ＋ [jsdom](https://github.com/jsdom/jsdom) ＋ [fake-indexeddb](https://github.com/dumbmatter/fakeIndexedDB) で、画面を実際に操作する自動テスト 31 本（[`tests/`](tests/)）
 - CI / 公開: GitHub Actions（push と PR でテスト、main なら GitHub Pages に公開。公開のたびに版の印を入れる）
 - 補助: Python（教材の組み立て・点検の元の版、アイコン作り、claude.ai 版からの移行）、Playwright（画面写真）
 
@@ -136,13 +136,21 @@ cd hub && python3 -m http.server 8000     # http://localhost:8000/ で開く
 cd tests
 npm ci
 python3 gen_fixtures.py                    # テスト用の教材（意味の無い語）を作る
-HUB=$PWD/../hub/index.html sh run_all.sh   # 30 本
+HUB=$PWD/../hub/index.html sh run_all.sh   # 31 本
 ```
 
 ## ライセンスと注意
 
 ソースコードは [MIT ライセンス](LICENSE) です。アプリを使うときの約束ごと（記録の保存、外部のサービス、教材の著作権など）は
 [利用規約と注意事項](docs/terms.md) にまとめています。
+
+**公式の場所はこの2つだけです。** これ以外の場所で「Paper Reader Hub」を名乗るアプリやサイトは、作者とは関係がありません。
+
+- アプリ: <https://maitona.github.io/paper-reader-hub/>
+- ソースコード: <https://github.com/maitona/paper-reader-hub>
+
+MIT ライセンスなので、写して使ったり直して配ったりするのは自由です。そのときは **LICENSE と著作権の表示を残し**、
+作者が作った・認めたものであるかのように見せないでください。まねされたときの作者の対処は [アプリをまねされたときの対処](docs/copycat.md) にまとめています。
 
 ## 作った人
 
