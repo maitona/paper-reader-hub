@@ -3,7 +3,7 @@
 **読みたい論文が、そのまま英語の教材になる。**
 英語の論文を「訳に頼らず、英語のまま読める」ようになるための、スマホ向けの学習アプリです。
 
-**[アプリを開く](https://maitona.github.io/paper-reader-hub/)**（登録なし・無料。開いて「見本」を押せば、30秒で試せます） ・ [使い方](docs/usage.md) ・ [教材の作り方](prompts/README.md) ・ [利用規約と注意事項](docs/terms.md) ・ [更新履歴](CHANGELOG.md) ・ [目次（どこに何があるか）](docs/INDEX.md)
+**[アプリを開く](https://maitona.github.io/paper-reader-hub/)**（登録なし・無料。開いて「見本」を押せば、30秒で試せます） ・ [使い方](docs/usage.md) ・ [教材の作り方と取り込み方](prompts/README.md) ・ [利用規約と注意事項](docs/terms.md) ・ [更新履歴](CHANGELOG.md) ・ [目次（どこに何があるか）](docs/INDEX.md)
 
 ## こんな人のためのアプリです
 
@@ -59,7 +59,7 @@
 
 1. スマホで[アプリ](https://maitona.github.io/paper-reader-hub/)を開き、最初の画面の見本（情報・生物・経済・論文の読み方）から1つ押して触ってみる。登録はいりません
 2. 気に入ったら、ホーム画面に追加する
-3. 自分の AI に[教材づくりプロンプト](prompts/README.md)を設定し、読みたい論文の章を教材にしてもらって取り込む
+3. 自分の Claude に教材づくりプロンプトを設定し、読みたい論文の章を教材にしてもらって取り込む（[教材の作り方と取り込み方](prompts/README.md)に、はじめから順番に画面写真つきで書いています）
 
 くわしくは[使い方](docs/usage.md)を見てください。
 
