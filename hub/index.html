@@ -250,6 +250,11 @@ mark.hit { background: var(--ochre-soft); color: var(--ink); border-bottom: 2px 
 .done p { color: var(--ink-2); margin: 8px 0 18px; }
 .kbd-hint { font-size: .74rem; color: var(--ink-3); text-align: center; margin-top: 10px; }
 @media (hover: none) { .kbd-hint, .grade kbd { display: none; } }
+/* iPhone・iPad の Safari は、16px より小さい文字の入力欄を押すと画面を拡大し、そのまま戻らない。
+   -webkit-touch-callout は iPhone・iPad の Safari だけが知っている性質なので、そこでだけ 16px にする（Android とパソコンの見た目は変えない） */
+@supports (-webkit-touch-callout: none) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select, textarea { font-size: 16px !important; }
+}
 
 /* ---------- words ---------- */
 .w-tools { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 10px; }
