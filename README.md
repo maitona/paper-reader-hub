@@ -3,7 +3,7 @@
 **読みたい論文が、そのまま英語の教材になる。**
 英語の論文を「訳に頼らず、英語のまま読める」ようになるための、スマホ向けの学習アプリです。
 
-**[アプリを開く](https://maitona.github.io/paper-reader-hub/)**（登録なし・無料。開いて「見本」を押せば、30秒で試せます） ・ [使い方](docs/usage.md) ・ [教材の作り方](prompts/README.md) ・ [利用規約と注意事項](docs/terms.md) ・ [更新履歴](CHANGELOG.md)
+**[アプリを開く](https://maitona.github.io/paper-reader-hub/)**（登録なし・無料。開いて「見本」を押せば、30秒で試せます） ・ [使い方](docs/usage.md) ・ [教材の作り方](prompts/README.md) ・ [利用規約と注意事項](docs/terms.md) ・ [更新履歴](CHANGELOG.md) ・ [目次（どこに何があるか）](docs/INDEX.md)
 
 ## こんな人のためのアプリです
 
@@ -113,6 +113,8 @@ flowchart LR
 - 補助: Python（教材の組み立て・点検の元の版、アイコン作り、claude.ai 版からの移行）、Playwright（画面写真）
 
 ## リポジトリの中身
+
+ファイルごとの役割と、知りたいことから探せる案内は **[目次](docs/INDEX.md)** にあります。
 
 | 場所 | 中身 |
 |---|---|
